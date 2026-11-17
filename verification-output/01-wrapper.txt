@@ -1,0 +1,21 @@
+## wrapper files
+-rwxr-xr-x 1 root root 8784 Nov 15 01:11 gradlew
+-rw-r--r-- 1 root root 2894 Nov 15 01:11 gradlew.bat
+
+gradle/wrapper/:
+total 48
+-rw-r--r-- 1 root root 43504 Nov 15 01:11 gradle-wrapper.jar
+-rw-r--r-- 1 root root   337 Nov 15 01:12 gradle-wrapper.properties
+
+jar sha256:      498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17
+published 8.9 jar: 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17
+pinned distributionSha256Sum: distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab
+
+## ./gradlew --version
+Downloading https://services.gradle.org/distributions/gradle-8.9-bin.zip
+
+Exception in thread "main" java.net.UnknownHostException: services.gradle.org
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+exit=1

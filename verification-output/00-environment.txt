@@ -1,0 +1,24 @@
+# date: 2026-11-15T01:13:50Z
+## toolchain
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-24.04.4-Ubuntu)
+ANDROID_HOME=''  ANDROID_SDK_ROOT=''
+adb: NOT FOUND
+emulator: NOT FOUND
+sdkmanager: NOT FOUND
+gradle: NOT FOUND
+/dev/kvm: ls: cannot access '/dev/kvm': No such file or directory
+cpus: 1  mem: 3992 MB
+
+## network reachability (HTTP code; 000 = blocked/unresolvable)
+000  https://services.gradle.org/distributions/gradle-8.9-bin.zip
+000  https://dl.google.com/android/repository/repository2-3.xml
+000  https://maven.google.com
+000  https://repo.maven.apache.org/maven2/
+000  https://plugins.gradle.org/m2/
+000  https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m
+000  https://geocoding-api.open-meteo.com/v1/search?name=Berlin
+000  https://api.rainviewer.com/public/weather-maps.json
+000  https://tile.openstreetmap.org/0/0/0.png
+000  https://unpkg.com/leaflet@1.9.4/dist/leaflet.js
+200  https://raw.githubusercontent.com/gradle/gradle/v8.9.0/gradlew

@@ -1,0 +1,9 @@
+## First real Gradle run (executed by the user on Windows, PowerShell 5.1) -- command: ./gradlew assembleDebug
+Result: FAIL at :app:compileDebugKotlin (Gradle itself, wrapper, dependency resolution and KSP/Hilt/Room steps got that far: i.e. the dependency graph resolved)
+e: .../core/designsystem/WeatherVisuals.kt:108:14 Unresolved reference 'padding'.
+e: .../core/location/DeviceLocation.kt:91:29 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.location.Address?'.
+Also printed (informational): "Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so."
+
+## Fixes applied afterwards (NOT yet re-built)
+1. WeatherVisuals.kt: added `import androidx.compose.foundation.layout.padding`.
+2. DeviceLocation.kt: `val found = address ?: return null` then use `found.*` (the `?:` chain did not smart-cast `address`).

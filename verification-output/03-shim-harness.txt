@@ -1,0 +1,36 @@
+## SHIM-BASED pure-Kotlin run. NOT a Gradle build and NOT a substitute for step 4.
+kotlinc exit=0
+PASS  UnitsAndCodesTest.celsiusToFahrenheit
+PASS  UnitsAndCodesTest.compassPoints
+PASS  UnitsAndCodesTest.formatsTemperatureAndMissing
+PASS  UnitsAndCodesTest.severeCodes
+PASS  UnitsAndCodesTest.temperatureRoundTrips
+PASS  UnitsAndCodesTest.uvAndAqiLabels
+PASS  UnitsAndCodesTest.visibilityUnits
+PASS  UnitsAndCodesTest.weatherCodeMapping
+PASS  UnitsAndCodesTest.windSpeedUnits
+PASS  HarnessMapperTest.airQuality
+PASS  HarnessMapperTest.dropsHoursBeforeTheCurrentHour
+PASS  HarnessMapperTest.mapsCurrentConditions
+PASS  HarnessMapperTest.mapsDaily
+PASS  HarnessMapperTest.missingOptionalFieldsStayNull
+PASS  HarnessMapperTest.nonHourOffsetTimezone
+PASS  HarnessMapperTest.rejectsInvalid
+PASS  HarnessMapperTest.toleratesMissingBlocks
+PASS  AlertsAndResolverTest.dailySummary
+PASS  AlertsAndResolverTest.disabledTogglesProduceNothing
+PASS  AlertsAndResolverTest.noRainAlertBeyondThreeHours
+PASS  AlertsAndResolverTest.noRainAlertForLowProbabilityOrDrizzleAmounts
+PASS  AlertsAndResolverTest.noRainAlertWhenAlreadyRaining
+PASS  AlertsAndResolverTest.noSevereAdvisoryWhenNothingSevereWithin24h
+PASS  AlertsAndResolverTest.rainAlertWhenRainLikelySoon
+PASS  AlertsAndResolverTest.resolverPrecedence
+PASS  AlertsAndResolverTest.severeAdvisoryIsLabelledAsModelBased
+PASS  AlertsAndResolverTest.staleDataProducesNoAlerts
+PASS  AlertsAndResolverTest.temperatureTextUsesUserUnit
+PASS  AlertsAndResolverTest.temperatureThresholds
+PASS  SettingsLogicTest.fahrenheitStepsAlwaysMove
+PASS  SettingsLogicTest.notificationsAreOptInByDefault
+PASS  SettingsLogicTest.thresholdStepsByOneDisplayDegree
+
+32 passed, 0 failed

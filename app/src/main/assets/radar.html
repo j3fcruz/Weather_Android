@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<!-- Hardening option: vendor leaflet.js/leaflet.css into assets/ and tighten script-src/style-src to 'self'. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://unpkg.com; style-src 'unsafe-inline' https://unpkg.com; img-src https: data:; connect-src https:; font-src https://unpkg.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html,body,#map{height:100%;margin:0;background:#cfd8e3}
+  #bar{position:absolute;left:8px;right:8px;bottom:22px;z-index:1000;display:flex;gap:10px;align-items:center;
+       background:rgba(20,28,40,.82);color:#fff;padding:8px 12px;border-radius:16px;font:14px sans-serif}
+  #bar button{border:0;border-radius:12px;padding:8px 14px;font:600 14px sans-serif;background:#fff;color:#14202e}
+  #bar input{flex:1;min-width:0}
+  #msg{position:absolute;top:10px;left:10px;right:10px;z-index:1000;background:rgba(20,28,40,.88);color:#fff;
+       padding:10px 12px;border-radius:12px;font:14px sans-serif;display:none}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="msg"></div>
+<div id="bar" hidden>
+  <button id="play" aria-label="Play or pause radar animation">Play</button>
+  <input id="slider" type="range" min="0" max="0" value="0" aria-label="Radar time">
+  <span id="time">–</span>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon')), base = q.get('base') || 'https://api.rainviewer.com';
+  var msg = document.getElementById('msg');
+  function say(t) { msg.textContent = t; msg.style.display = 'block'; }
+  if (typeof L === 'undefined') { say('Map library could not be loaded (offline?).'); return; }
+  if (isNaN(lat) || isNaN(lon)) { say('No location.'); return; }
+
+  var map = L.map('map', { zoomControl: true }).setView([lat, lon], 6);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 12, attribution: '© OpenStreetMap contributors' }).addTo(map);
+  map.attributionControl.addAttribution('Radar © <a href="https://www.rainviewer.com">RainViewer</a>');
+  L.circleMarker([lat, lon], { radius: 7, color: '#fff', weight: 2, fillColor: '#1f5fbf', fillOpacity: 1 }).addTo(map);
+
+  fetch(base + '/public/weather-maps.json').then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (data) {
+    var frames = ((data.radar && data.radar.past) || []).slice(-6);   // last hour; keeps tile requests low (provider limit: 100/min)
+    if (!data.host || !frames.length) { say('Radar is currently unavailable.'); return; }
+    // colour scheme 2 (Universal Blue) is the only one the free tier serves; options 1_1 = smoothed + snow colours.
+    var layers = frames.map(function (f) {
+      return L.tileLayer(data.host + f.path + '/256/{z}/{x}/{y}/2/1_1.png', { opacity: 0.7, maxNativeZoom: 7, maxZoom: 12, keepBuffer: 1 });
+    });
+    var bar = document.getElementById('bar'), slider = document.getElementById('slider'), label = document.getElementById('time'), play = document.getElementById('play');
+    var cur = layers.length - 1, timer = null;
+    slider.max = layers.length - 1;
+    function show(i) {
+      layers.forEach(function (l) { if (map.hasLayer(l)) map.removeLayer(l); });
+      cur = i; layers[i].addTo(map); slider.value = i;
+      label.textContent = new Date(frames[i].time * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    slider.oninput = function () { show(parseInt(slider.value, 10)); };
+    play.onclick = function () {
+      if (timer) { clearInterval(timer); timer = null; play.textContent = 'Play'; return; }
+      play.textContent = 'Pause';
+      timer = setInterval(function () { show((cur + 1) % layers.length); }, 900);
+    };
+    bar.hidden = false; show(cur);
+  }).catch(function () { say('Radar could not be loaded. Check your connection.'); });
+})();
+</script>
+</body>
+</html>

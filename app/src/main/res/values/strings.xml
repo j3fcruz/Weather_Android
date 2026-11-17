@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PatronHubDevs Weather</string>
+    <string name="widget_small_label">Weather · Small</string>
+    <string name="widget_medium_label">Weather · Medium</string>
+    <string name="widget_large_label">Weather · Large</string>
+    <string name="widget_hourly_label">Weather · Hourly</string>
+    <string name="widget_minimal_label">Weather · Minimal</string>
+    <string name="widget_small_desc">Temperature, condition and icon.</string>
+    <string name="widget_medium_desc">Temperature, location, humidity and wind.</string>
+    <string name="widget_large_desc">Current weather with hourly and daily forecast.</string>
+    <string name="widget_hourly_desc">The next hours at a glance.</string>
+    <string name="widget_minimal_desc">Transparent, temperature only.</string>
+    <string name="widget_config_label">Weather widget settings</string>
+</resources>

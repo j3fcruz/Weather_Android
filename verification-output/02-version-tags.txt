@@ -1,0 +1,11 @@
+## release tags of pinned third-party versions (negative control must be 404)
+200  google/dagger                  dagger-2.52
+200  google/ksp                     2.0.21-1.0.28
+200  JetBrains/kotlin               v2.0.21
+200  square/retrofit                2.11.0
+200  square/okhttp                  parent-4.12.0
+200  Kotlin/kotlinx.serialization   v1.7.3
+200  Kotlin/kotlinx.coroutines      1.9.0
+200  gradle/gradle                  v8.9.0
+404  google/dagger                  dagger-9.99
+NOT checkable here: AGP 8.7.3, Compose BOM 2024.12.01, Room 2.6.1, WorkManager 2.10.0, Glance 1.1.1, DataStore, Lifecycle, Navigation, play-services-location (Google Maven blocked).
