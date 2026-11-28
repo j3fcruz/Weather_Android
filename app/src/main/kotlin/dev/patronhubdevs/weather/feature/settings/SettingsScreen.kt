@@ -19,20 +19,21 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -64,10 +65,9 @@ class SettingsViewModel @Inject constructor(private val repository: SettingsRepo
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(viewModel: SettingsViewModel) {
+fun SettingsScreen(viewModel: SettingsViewModel, onOpenAbout: () -> Unit = {}) {
     val s by viewModel.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val uri = LocalUriHandler.current
     val notificationsAllowed = remember(s) { NotificationManagerCompat.from(context).areNotificationsEnabled() }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { /* state re-read on next composition */ }
 
@@ -127,12 +127,19 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             item { Text("Alerts use the app's selected location (for \"current location\", the last position seen while the app was open) and are skipped when forecast data is older than a few hours.", style = MaterialTheme.typography.bodySmall) }
 
             item { HorizontalDivider(Modifier.padding(vertical = 8.dp)) }
-            item { Section("About & privacy") }
-            item { Text("PatronHubDevs Weather ${BuildConfig.VERSION_NAME}\nPatronHubDevs IT Services", style = MaterialTheme.typography.bodyMedium) }
-            item { Text("No accounts, ads, analytics or tracking. Your coordinates are sent only to the weather provider to get a forecast, and are never stored on any server of ours.", style = MaterialTheme.typography.bodySmall) }
-            item { TextButton(onClick = { uri.openUri("https://open-meteo.com/") }) { Text("Weather data by Open-Meteo.com (CC BY 4.0)") } }
-            item { TextButton(onClick = { uri.openUri("https://www.rainviewer.com/") }) { Text("Radar by RainViewer") } }
-            item { TextButton(onClick = { uri.openUri("https://www.openstreetmap.org/copyright") }) { Text("Map © OpenStreetMap contributors") } }
+            item { Section("About") }
+            item {
+                Row(
+                    Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpenAbout).padding(vertical = 8.dp).testTag("settings_about").semantics(mergeDescendants = true) {},
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text("About PatronHubDevs Weather", style = MaterialTheme.typography.bodyLarge)
+                        Text("Version ${BuildConfig.VERSION_NAME} · PatronHubDevs IT Services", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                }
+            }
         }
     }
 }

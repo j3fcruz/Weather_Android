@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.core.view.WindowCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -43,6 +44,10 @@ import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 import dev.patronhubdevs.weather.core.designsystem.PatronWeatherTheme
 import dev.patronhubdevs.weather.core.designsystem.isDarkTheme
+import dev.patronhubdevs.weather.core.launcher.LauncherIconController
+import dev.patronhubdevs.weather.feature.about.AboutScreen
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 import dev.patronhubdevs.weather.feature.forecast.ForecastScreen
 import dev.patronhubdevs.weather.feature.locations.LocationsScreen
 import dev.patronhubdevs.weather.feature.radar.RadarScreen
@@ -54,6 +59,7 @@ import dev.patronhubdevs.weather.feature.weather.WeatherViewModel
 class MainActivity : ComponentActivity() {
 
     private val weatherViewModel: WeatherViewModel by viewModels()
+    @Inject lateinit var launcherIcon: LauncherIconController
     private var pendingRoute by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,6 +80,12 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         weatherViewModel.onAppForeground()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Apply the day/night launcher icon once the user has left the app (never mid-session or during rotation).
+        if (!isChangingConfigurations) lifecycleScope.launch { launcherIcon.refresh() }
     }
 
     /** Widgets and notifications deep-link with a route and (optionally) the place they were showing. */
@@ -119,6 +131,8 @@ fun AppRoot(viewModel: WeatherViewModel, pendingRoute: String?, onRouteConsumed:
         val nav = rememberNavController()
         val entry by nav.currentBackStackEntryAsState()
         val route = entry?.destination?.route ?: AppRoutes.TODAY
+        // About is a child of Settings, so the Settings tab stays highlighted while it is open.
+        val tabRoute = if (route == AppRoutes.ABOUT) AppRoutes.SETTINGS else route
         val dark = isDarkTheme(settings.themeMode)
 
         LaunchedEffect(pendingRoute) {
@@ -138,8 +152,8 @@ fun AppRoot(viewModel: WeatherViewModel, pendingRoute: String?, onRouteConsumed:
                 NavigationBar {
                     destinations.forEach { d ->
                         NavigationBarItem(
-                            selected = route == d.route,
-                            onClick = { nav.navigateTopLevel(d.route) },
+                            selected = tabRoute == d.route,
+                            onClick = { if (route != d.route && tabRoute == d.route) nav.popBackStack(d.route, false) else nav.navigateTopLevel(d.route) },
                             icon = { Icon(d.icon, contentDescription = null) },
                             label = { Text(d.label) },
                             modifier = Modifier.testTag("nav_${d.route}"),
@@ -163,7 +177,8 @@ fun AppRoot(viewModel: WeatherViewModel, pendingRoute: String?, onRouteConsumed:
                             onDone = { nav.navigateTopLevel(AppRoutes.TODAY) },
                         )
                     }
-                    composable(AppRoutes.SETTINGS) { SettingsScreen(hiltViewModel()) }
+                    composable(AppRoutes.SETTINGS) { SettingsScreen(hiltViewModel(), onOpenAbout = { nav.navigate(AppRoutes.ABOUT) { launchSingleTop = true } }) }
+                    composable(AppRoutes.ABOUT) { AboutScreen(onBack = { nav.popBackStack() }) }
                 }
             }
         }

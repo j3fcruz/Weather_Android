@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Edge colours of the day / night launcher artwork; fill the adaptive-icon background layer. -->
+    <color name="ic_launcher_day_bg">#FF11234B</color>
+    <color name="ic_launcher_night_bg">#FF0E1630</color>
+</resources>

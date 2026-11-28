@@ -5,6 +5,7 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import dagger.hilt.android.HiltAndroidApp
 import dev.patronhubdevs.weather.core.datastore.SettingsRepository
+import dev.patronhubdevs.weather.core.launcher.LauncherIconController
 import dev.patronhubdevs.weather.sync.RefreshScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +31,7 @@ class PatronWeatherApp : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        appScope.launch { LauncherIconController.schedule(this@PatronWeatherApp) }
         // Re-plan background work whenever a scheduling-relevant setting changes (and once at startup).
         appScope.launch {
             settingsRepository.settings

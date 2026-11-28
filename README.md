@@ -54,7 +54,12 @@ Defaults need no key. To point at a different host or your own proxy, set any of
 | Widgets | Small 2×2, Medium 4×2, Large 4×4, Hourly, Minimal (transparent). Resizable, light/dark/system/dynamic backgrounds, per-widget location, config screen (also re-configurable), picker previews, tap-to-open the relevant screen, offline cache |
 | Background | One battery-aware periodic WorkManager job (only exists while widgets/alerts need it) + daily-summary job |
 | Notifications | Rain approaching, forecast-based severe advisory, daily summary, temperature thresholds. All opt-in, de-duplicated, skipped when data is stale or permission is missing |
-| Settings | Units, theme, refresh interval, notification toggles/thresholds, attributions |
+| Settings | Units, theme, refresh interval, notification toggles/thresholds |
+| About | Settings → About: version/build, package, build type, Android version, version-specific What's New, official product + publisher websites (HTTPS, default browser), data attributions, copyright. Works offline |
+| Launcher icon | Sun icon by day, moon icon after sunset (manifest `activity-alias` pair, switched from the selected place's cached sunrise/sunset; clock fallback 06:00–18:00) |
+
+## Versioning
+Date-based, starting `2026.11.21` — see `docs/VERSIONING.md`.
 
 ## Privacy
 
